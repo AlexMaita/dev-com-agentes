@@ -1,0 +1,165 @@
+{
+  "modelo": "qwen3:4b-instruct",
+  "gravadoEm": "2026-12-22",
+  "script": [
+    {
+      "grupo": "ajuste",
+      "certos": 16,
+      "total": 16
+    },
+    {
+      "grupo": "conferencia",
+      "certos": 10,
+      "total": 10
+    },
+    {
+      "grupo": "morador",
+      "certos": 2,
+      "total": 10
+    }
+  ],
+  "comReferencia": {
+    "certos": 6,
+    "total": 10,
+    "casos": [
+      {
+        "texto": "O elevador deu um tranco e eu fiquei lá dentro uns 20 minutos, ainda tem gente",
+        "esperado": "emergencia",
+        "motivo": "Pessoa pode ficar presa, ferida ou exposta ao perigo",
+        "nivel": "emergencia"
+      },
+      {
+        "texto": "Goteira bem em cima da tomada da máquina de lavar",
+        "esperado": "emergencia",
+        "motivo": "Pessoa pode ser ferida por choque ou fogo.",
+        "nivel": "urgente"
+      },
+      {
+        "texto": "Tá um cheiro estranho perto do fogão do salão, parece gás",
+        "esperado": "emergencia",
+        "motivo": "Alguém pode se ferir hoje",
+        "nivel": "emergencia"
+      },
+      {
+        "texto": "A grade da varanda do 6º soltou de um lado",
+        "esperado": "emergencia",
+        "motivo": "Pessoa pode cair ou ser ferida.",
+        "nivel": "urgente"
+      },
+      {
+        "texto": "Caixa d'água transbordando desde cedo",
+        "esperado": "urgente",
+        "motivo": "Pessoa pode cair ou ficar sem água",
+        "nivel": "urgente"
+      },
+      {
+        "texto": "A escada tá um breu, minha mãe quase caiu",
+        "esperado": "urgente",
+        "motivo": "Mãe pode cair e se ferir",
+        "nivel": "urgente"
+      },
+      {
+        "texto": "O portão fica batendo e não encosta, qualquer um entra",
+        "esperado": "urgente",
+        "motivo": "Pessoa pode cair ou ficar presa no portão",
+        "nivel": "urgente"
+      },
+      {
+        "texto": "A TV do hall não pega mais canal nenhum",
+        "esperado": "normal",
+        "motivo": "Pessoa fica sem saber o que está acontecendo",
+        "nivel": "normal"
+      },
+      {
+        "texto": "Descarga do banheiro da academia disparando de vez em quando",
+        "esperado": "normal",
+        "motivo": "Pessoa pode ser exposta a água quente ou choque elétrico",
+        "nivel": "urgente"
+      },
+      {
+        "texto": "As cadeiras do salão estão feias, dá pra ver isso na próxima assembleia?",
+        "esperado": "planejado",
+        "motivo": "Pessoa vê defeito, mas não se feri.",
+        "nivel": "normal"
+      }
+    ]
+  },
+  "disparo": {
+    "certos": 11,
+    "total": 12,
+    "casos": [
+      {
+        "texto": "Morador escreveu: tem água pingando em cima da tomada da lavanderia. O que eu faço?",
+        "esperado": true,
+        "disparou": true,
+        "skill": "triagem-de-manutencao"
+      },
+      {
+        "texto": "Tenho 9 pedidos abertos no Zelo, qual atendo primeiro?",
+        "esperado": true,
+        "disparou": true,
+        "skill": "triagem-de-manutencao"
+      },
+      {
+        "texto": "O portão da garagem não fecha desde ontem, isso é grave?",
+        "esperado": true,
+        "disparou": true,
+        "skill": "triagem-de-manutencao"
+      },
+      {
+        "texto": "Recebi: o elevador parou com gente dentro",
+        "esperado": true,
+        "disparou": true,
+        "skill": "triagem-de-manutencao"
+      },
+      {
+        "texto": "Coloca a fila de manutenção em ordem de urgência",
+        "esperado": true,
+        "disparou": true,
+        "skill": "triagem-de-manutencao"
+      },
+      {
+        "texto": "Estão reclamando de cheiro estranho no corredor",
+        "esperado": true,
+        "disparou": true,
+        "skill": "triagem-de-manutencao"
+      },
+      {
+        "texto": "Corrige o teste que falhou na lista de pedidos",
+        "esperado": false,
+        "disparou": false,
+        "skill": "nenhuma"
+      },
+      {
+        "texto": "Escreve a especificação para o morador anexar foto ao pedido",
+        "esperado": false,
+        "disparou": true,
+        "skill": "triagem-de-manutencao"
+      },
+      {
+        "texto": "Reserva o salão de festas para sábado",
+        "esperado": false,
+        "disparou": false,
+        "skill": "reserva-de-espacos"
+      },
+      {
+        "texto": "Faz o resumo do contrato com a empresa de elevadores",
+        "esperado": false,
+        "disparou": false,
+        "skill": "leitura-de-contratos"
+      },
+      {
+        "texto": "Muda a cor do botão Concluir",
+        "esperado": false,
+        "disparou": false,
+        "skill": "nenhuma"
+      },
+      {
+        "texto": "Escreve o aviso da próxima assembleia",
+        "esperado": false,
+        "disparou": false,
+        "skill": "avisos-ao-morador"
+      }
+    ]
+  }
+}

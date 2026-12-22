@@ -1,0 +1,22 @@
+
+Running 17 tests using 1 worker
+
+  ok  1 testes\e2e\apresentacao.spec.ts:5:1 › A1: no celular, o título e a ligação para o quadro cabem na primeira tela (1.8s)
+  ok  2 testes\e2e\apresentacao.spec.ts:15:1 › A3: trocar o perigo pelo teclado muda a providência e o telefone (866ms)
+  ok  3 testes\e2e\apresentacao.spec.ts:27:3 › em 375 pixels, a página não rola para o lado nem chama outro endereço (597ms)
+  ok  4 testes\e2e\apresentacao.spec.ts:27:3 › em 768 pixels, a página não rola para o lado nem chama outro endereço (508ms)
+  ok  5 testes\e2e\apresentacao.spec.ts:27:3 › em 1280 pixels, a página não rola para o lado nem chama outro endereço (526ms)
+  ok  6 testes\e2e\caderno.spec.ts:5:1 › todas as folhas e todos os artefatos abrem, sem erro no console (7.2s)
+  ok  7 testes\e2e\caderno.spec.ts:26:1 › a limpeza tira o nome e o telefone do texto digitado (869ms)
+  ok  8 testes\e2e\caderno.spec.ts:36:1 › P12: o rascunho do agente abre no formulário, e só o clique da pessoa registra (1.2s)
+  ok  9 testes\e2e\entrada.spec.ts:36:1 › sem sessão, a página protegida leva para Entrar (722ms)
+  ok 10 testes\e2e\entrada.spec.ts:41:1 › quem faz o cadastro já entra e vê o próprio crachá (1.7s)
+  ok 11 testes\e2e\entrada.spec.ts:48:1 › depois de sair, nem o endereço nem o botão Voltar mostram o crachá (1.9s)
+  ok 12 testes\e2e\entrada.spec.ts:58:1 › senha errada e e-mail sem cadastro recebem a mesma mensagem (2.1s)
+  ok 13 testes\e2e\entrada.spec.ts:69:1 › depois de três tentativas seguidas, a quarta pede para esperar (1.3s)
+  ok 14 testes\e2e\quadro.spec.ts:14:1 › P1, P11: o pedido registrado aparece na lista e os campos ficam vazios (613ms)
+  ok 15 testes\e2e\quadro.spec.ts:22:1 › P2, P11: sem título e local, o erro aparece ao lado de cada campo e nada é registrado (810ms)
+  ok 16 testes\e2e\quadro.spec.ts:32:1 › P5, P11: concluir tira o pedido dos abertos e guarda a data, sem recarregar (727ms)
+  ok 17 testes\e2e\quadro.spec.ts:47:1 › P12: o rascunho do endereço preenche os campos e só é registrado depois do clique (538ms)
+
+  17 passed (33.7s)

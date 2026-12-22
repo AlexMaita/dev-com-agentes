@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light dark;
+  --parede: light-dark(#e8ede9, #0d1713);
+  --papel: light-dark(#ffffff, #16241d);
+  --tinta: light-dark(#13211a, #e9f1ec);
+  --fraco: light-dark(#4c5f55, #a6b8ae);
+  --fio: light-dark(#b9c7bf, #355244);
+  --feltro: light-dark(#14523d, #0f3d2e);
+  --chave: #f5c52b;
+  --erro: light-dark(#a8200d, #ff9a86);
+  font: 16px/1.5 Arial, Helvetica, sans-serif;
+  color: var(--tinta);
+  background: var(--parede);
+}
+*, ::before, ::after { box-sizing: border-box; }
+body, h1, h2, h3, p, ul, fieldset { margin: 0; padding: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid light-dark(#0b57d0, #8ab4ff); outline-offset: 2px; }
+
+header { background: var(--feltro); color: #fff; padding: 1rem clamp(1rem, 4vw, 2.5rem); display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
+.marca { background: var(--chave); color: #13211a; font-weight: 900; padding: .1rem .6rem; border-radius: 3px; }
+h1 { font-size: 1.35rem; }
+header p:last-child { color: #cfe3d8; }
+
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem; align-items: start; padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem; max-width: 70rem; }
+h2 { font-size: 1.1rem; margin-bottom: .75rem; }
+
+form { display: grid; background: var(--papel); border: 1px solid var(--fio); border-radius: 4px; padding: 1rem; }
+label, legend { font-weight: 700; }
+label span { font-weight: 400; color: var(--fraco); }
+input:not([type=radio]), textarea { font: inherit; color: inherit; background: var(--parede); border: 1px solid var(--fraco); border-radius: 3px; padding: .5rem .6rem; width: 100%; resize: vertical; }
+[aria-invalid=true] { border: 2px solid var(--erro); }
+.erro { color: var(--erro); min-height: 1.5rem; font-size: .9rem; }
+#aviso-rascunho { border: 2px dashed var(--fraco); padding: .6rem .8rem; margin-bottom: .75rem; }
+
+button { font: inherit; font-weight: 700; cursor: pointer; border-radius: 3px; padding: .55rem 1rem; border: 2px solid var(--feltro); background: var(--feltro); color: #fff; }
+button:hover { text-decoration: underline; text-underline-offset: 3px; }
+button:disabled { cursor: progress; opacity: .65; }
+.concluir { background: transparent; color: var(--tinta); border-color: var(--fraco); padding: .35rem .7rem; }
+
+fieldset { border: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+legend { float: left; margin-right: 1.1rem; line-height: 2rem; }
+fieldset label { font-weight: 400; display: flex; gap: .4rem; align-items: center; min-height: 2rem; }
+input[type=radio] { accent-color: light-dark(#14523d, #f5c52b); width: 1.1rem; height: 1.1rem; }
+#recado { min-height: 1.5rem; color: var(--fraco); }
+#recado.falha { color: var(--erro); }
+
+li { display: grid; grid-template-columns: auto 1fr auto; gap: .25rem .9rem; align-items: start; background: var(--papel); border: 1px solid var(--fio); border-bottom-width: 0; padding: .8rem; }
+li:last-child { border-bottom-width: 1px; }
+h3 { font-size: 1rem; }
+li p { overflow-wrap: anywhere; }
+.onde { color: var(--fraco); }
+/* O número é uma etiqueta de chave, como as do claviculário da portaria. */
+.etiqueta { background: var(--chave); color: #13211a; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 2.6rem; text-align: center; padding: .85rem .4rem .25rem; border-radius: 1.1rem 1.1rem 3px 3px; position: relative; }
+.etiqueta::before { content: ""; position: absolute; top: .35rem; left: calc(50% - .25rem); width: .5rem; height: .5rem; border-radius: 50%; background: var(--papel); }
+.feito .etiqueta { background: var(--fio); color: var(--tinta); }
+@media (max-width: 26rem) { .concluir { grid-column: 2; justify-self: start; } }

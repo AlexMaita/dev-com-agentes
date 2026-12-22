@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quadro de pedidos do Zelo</title>
+  <link rel="stylesheet" href="quadro.css">
+  <link rel="icon" href="icone.svg">
+  <script type="module" src="quadro.js"></script>
+</head>
+<body>
+  <header>
+    <p class="marca">Zelo</p>
+    <h1>Quadro de pedidos</h1>
+    <p>Edifício Jatobá, manutenção</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-registrar">
+      <h2 id="titulo-registrar">Registrar pedido</h2>
+      <p id="aviso-rascunho" hidden>Este rascunho foi preenchido por um agente. Confira os campos antes de registrar.</p>
+      <form id="registrar" novalidate>
+        <label for="titulo">Título</label>
+        <input id="titulo" name="titulo" autocomplete="off" required aria-describedby="erro-titulo">
+        <p class="erro" id="erro-titulo"></p>
+
+        <label for="local">Local</label>
+        <input id="local" name="local" autocomplete="off" required aria-describedby="erro-local">
+        <p class="erro" id="erro-local"></p>
+
+        <label for="descricao">Descrição <span>(opcional)</span></label>
+        <textarea id="descricao" name="descricao" rows="3" aria-describedby="erro-descricao"></textarea>
+        <p class="erro" id="erro-descricao"></p>
+
+        <button>Registrar pedido</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Pedidos</h2>
+      <fieldset id="filtro">
+        <legend>Mostrar</legend>
+        <label><input type="radio" name="situacao" value="aberto" checked> Abertos</label>
+        <label><input type="radio" name="situacao" value="concluido"> Concluídos</label>
+        <label><input type="radio" name="situacao" value=""> Todos</label>
+      </fieldset>
+      <p id="recado" role="status"></p>
+      <ul id="lista" aria-labelledby="titulo-lista"></ul>
+    </section>
+  </main>
+
+  <template id="modelo-pedido">
+    <li>
+      <span class="etiqueta"></span>
+      <div>
+        <h3></h3>
+        <p class="onde"></p>
+        <p class="descricao"></p>
+      </div>
+      <button class="concluir">Concluir</button>
+    </li>
+  </template>
+</body>
+</html>

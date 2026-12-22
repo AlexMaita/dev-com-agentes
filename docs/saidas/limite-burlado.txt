@@ -1,0 +1,12 @@
+POST /api/auth/sign-in/email com senha errada, 12 vezes seguidas, em 22/12/2026.
+O limite é de 3 tentativas a cada 10 segundos. 401 é senha errada. 429 é "espere".
+
+ANTES
+- sem cabeçalho                                  401 401 401 429 429 429
+- x-forwarded-for com um valor novo a cada vez   401 401 401 401 401 401
+
+DEPOIS
++ sem cabeçalho                                  401 401 429 429 429 429
++ x-forwarded-for com um valor novo a cada vez   429 429 429 429 429 429
+
+No "depois", a exploração tinha acabado de gastar uma das três tentativas.

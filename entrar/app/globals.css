@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Arial, Helvetica, sans-serif;
+  --color-feltro: light-dark(#14523d, #0b2a20);
+  --color-papel: light-dark(#ffffff, #16241d);
+  --color-campo: light-dark(#eef2ef, #0d1713);
+  --color-tinta: light-dark(#13211a, #e9f1ec);
+  --color-fraco: light-dark(#4c5f55, #a6b8ae);
+  --color-chave: #f5c52b;
+  --color-erro: light-dark(#a8200d, #ff9a86);
+}
+
+:root { color-scheme: light dark; }
+
+@layer base {
+  :focus-visible { outline: 3px solid light-dark(#0b57d0, #8ab4ff); outline-offset: 2px; }
+  a { text-decoration: underline; text-underline-offset: 3px; }
+  button { cursor: pointer; }
+}

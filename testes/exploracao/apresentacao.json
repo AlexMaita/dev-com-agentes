@@ -1,0 +1,8 @@
+{
+  "titulo": "apresentação",
+  "passos": [
+    { "porque": "Abrir a página", "ferramenta": "browser_navigate", "argumentos": { "url": "http://127.0.0.1:4231/apresentacao/" }, "ver": "heading|link|radio|region|status|paragraph" },
+    { "porque": "Escolher outro perigo", "ferramenta": "browser_click", "argumentos": { "target": "@radio Algo caindo do alto" }, "ver": "radio|status|199|Impeça" },
+    { "porque": "Seguir para o quadro", "ferramenta": "browser_click", "argumentos": { "target": "@link Abrir o quadro de pedidos" }, "ver": "heading" }
+  ]
+}

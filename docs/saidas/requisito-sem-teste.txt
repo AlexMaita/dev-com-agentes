@@ -1,0 +1,25 @@
+✖ todo requisito das especificações é citado no título de algum teste (15.5754ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.5725
+✖ failing tests:
+test at testes\unidade\requisitos.test.ts:9:1
+✖ todo requisito das especificações é citado no título de algum teste (15.5754ms)
+  AssertionError [ERR_ASSERTION]: requisitos sem teste
+  + actual - expected
+  + [
+  +   'P12'
+  + ]
+  - []
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'P12' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

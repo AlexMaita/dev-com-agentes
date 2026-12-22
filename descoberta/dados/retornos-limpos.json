@@ -1,0 +1,94 @@
+{
+  "limpos": [
+    {
+      "id": "r01",
+      "texto": "Aqui é a [nome] do [unidade]. O encanador veio terça e eu tava no trabalho, ninguém me avisou o horário. Meu zap é [telefone] qualquer coisa",
+      "retirados": [
+        "nome",
+        "telefone",
+        "unidade"
+      ],
+      "repetidos": [
+        "r06"
+      ]
+    },
+    {
+      "id": "r02",
+      "texto": "Meu nome é [nome], CPF [CPF], [unidade]. Precisei remarcar o eletricista e tive que ligar 3 vezes na portaria.",
+      "retirados": [
+        "nome",
+        "CPF",
+        "unidade"
+      ],
+      "repetidos": []
+    },
+    {
+      "id": "r03",
+      "texto": "cade o tecnico do portão! ficou marcado pra manha e chegou 17h. perdi o dia de serviço",
+      "retirados": [],
+      "repetidos": []
+    },
+    {
+      "id": "r04",
+      "texto": "Sou idosa e não sei mexer em aplicativo, prefiro falar com o porteiro e ele marcar pra mim. Obrigada, dona [nome], [unidade]",
+      "retirados": [
+        "nome",
+        "unidade"
+      ],
+      "repetidos": []
+    },
+    {
+      "id": "r05",
+      "texto": "O prestador entrou sem ninguém conferir documento. Falei com o porteiro e ele não sabia da visita. Isso é perigoso. att, [nome] ([e-mail])",
+      "retirados": [
+        "nome",
+        "e-mail"
+      ],
+      "repetidos": []
+    },
+    {
+      "id": "r07",
+      "texto": "Seria bom receber um lembrete na véspera. Marquei a dedetização e esqueci completamente",
+      "retirados": [],
+      "repetidos": []
+    },
+    {
+      "id": "r08",
+      "texto": "Trabalho em plantão, só consigo receber depois das 19h ou sábado. Os horários que oferecem são sempre comerciais. Placa do meu carro é [placa] se precisar liberar a vaga pro técnico",
+      "retirados": [
+        "placa"
+      ],
+      "repetidos": []
+    },
+    {
+      "id": "r10",
+      "texto": "Dois vizinhos marcaram o mesmo encanador no mesmo horário e ele só atendeu um. Fiquei esperando a tarde toda. [nome], [unidade]",
+      "retirados": [
+        "nome",
+        "unidade"
+      ],
+      "repetidos": []
+    },
+    {
+      "id": "r11",
+      "texto": "O técnico pediu meu cpf [CPF] e meu telefone [telefone] na portaria na frente de todo mundo, achei péssimo",
+      "retirados": [
+        "CPF",
+        "telefone"
+      ],
+      "repetidos": []
+    },
+    {
+      "id": "r12",
+      "texto": "Depois do conserto do gás não recebi nenhum papel dizendo o que foi feito. Se der problema de novo como eu provo? Falar com [nome] no [unidade]",
+      "retirados": [
+        "nome",
+        "unidade"
+      ],
+      "repetidos": []
+    }
+  ],
+  "descartados": [
+    "r09"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "titulo": "entrada",
+  "passos": [
+    { "porque": "Abrir a página protegida sem entrar", "ferramenta": "browser_navigate", "argumentos": { "url": "http://127.0.0.1:4232/painel" }, "ver": "heading|textbox|button|link" },
+    { "porque": "Entrar com uma conta que não existe", "ferramenta": "browser_fill_form", "argumentos": { "fields": [ { "name": "E-mail", "type": "textbox", "target": "@textbox E-mail", "value": "exploracao@example.com" }, { "name": "Senha", "type": "textbox", "target": "@textbox Senha", "value": "cadeado-verde-42" } ] }, "ver": "textbox" },
+    { "porque": "Enviar", "ferramenta": "browser_click", "argumentos": { "target": "@button Entrar" }, "ver": "alert|textbox|button" },
+    { "porque": "Esperar a resposta", "ferramenta": "browser_wait_for", "argumentos": { "text": "não combinam" }, "ver": "alert|textbox|button" },
+    { "porque": "Ir para o cadastro", "ferramenta": "browser_click", "argumentos": { "target": "@link Fazer cadastro" }, "ver": "heading|textbox|button|10 caracteres" },
+    { "porque": "Preencher com senha curta", "ferramenta": "browser_fill_form", "argumentos": { "fields": [ { "name": "Nome", "type": "textbox", "target": "@textbox Nome", "value": "Pessoa de Teste" }, { "name": "E-mail", "type": "textbox", "target": "@textbox E-mail", "value": "exploracao@example.com" }, { "name": "Senha", "type": "textbox", "target": "@textbox Senha", "value": "curta" } ] }, "ver": "textbox" },
+    { "porque": "Enviar com senha curta", "ferramenta": "browser_click", "argumentos": { "target": "@button Fazer cadastro" }, "ver": "heading|alert|textbox" },
+    { "porque": "Trocar por uma senha aceita", "ferramenta": "browser_type", "argumentos": { "target": "@textbox Senha", "text": "cadeado-verde-42" }, "ver": "textbox" },
+    { "porque": "Fazer o cadastro", "ferramenta": "browser_click", "argumentos": { "target": "@button Fazer cadastro" }, "ver": "heading|alert" },
+    { "porque": "Esperar o crachá", "ferramenta": "browser_wait_for", "argumentos": { "text": "Válido até" }, "ver": "heading|term|definition|button|link" },
+    { "porque": "Sair", "ferramenta": "browser_click", "argumentos": { "target": "@button Sair" } },
+    { "porque": "Esperar a página de fora", "ferramenta": "browser_wait_for", "argumentos": { "text": "Você está fora" }, "ver": "heading|link|button" },
+    { "porque": "Voltar à página protegida", "ferramenta": "browser_navigate", "argumentos": { "url": "http://127.0.0.1:4232/painel" }, "ver": "heading" },
+    { "porque": "Ver se o console reclamou de algo", "ferramenta": "browser_console_messages", "argumentos": { "level": "warning", "all": true } }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npm test)",
+      "Bash(npm run tipos)",
+      "Bash(npm run test:e2e *)",
+      "Bash(npm run descoberta)",
+      "Bash(node pedidos/src/cli.ts listar *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "mcp__context7__*"
+    ],
+    "ask": [
+      "Bash(npm install *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(node pedidos/src/cli.ts remover *)",
+      "Edit(/especificacoes/constituicao.md)",
+      "Edit(/.claude/**)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(git commit --no-verify *)",
+      "Bash(npm publish *)",
+      "Bash(npm install -g *)",
+      "Bash(rm -rf *)",
+      "Bash(curl *)",
+      "Read(/.env)",
+      "Read(/entrar/.env.local)",
+      "Read(/entrar/.dados/**)",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_run_code_unsafe"
+    ]
+  }
+}

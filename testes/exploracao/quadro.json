@@ -1,0 +1,12 @@
+{
+  "titulo": "quadro de pedidos",
+  "passos": [
+    { "porque": "Abrir o quadro vazio", "ferramenta": "browser_navigate", "argumentos": { "url": "http://127.0.0.1:4233/" }, "ver": "heading|textbox|button|radio|status|Nenhum" },
+    { "porque": "Registrar sem preencher nada, para ver os erros", "ferramenta": "browser_click", "argumentos": { "target": "@button Registrar pedido" }, "ver": "textbox|Preencha|Escreva|status|não foi" },
+    { "porque": "Preencher título e local", "ferramenta": "browser_fill_form", "argumentos": { "fields": [ { "name": "Título", "type": "textbox", "target": "@textbox Título", "value": "Lâmpada queimada" }, { "name": "Local", "type": "textbox", "target": "@textbox Local", "value": "Garagem, vaga 12" } ] }, "ver": "textbox" },
+    { "porque": "Registrar", "ferramenta": "browser_click", "argumentos": { "target": "@button Registrar pedido" }, "ver": "textbox|status|registrado|listitem|heading|Concluir" },
+    { "porque": "Concluir o pedido", "ferramenta": "browser_click", "argumentos": { "target": "@button Concluir pedido 1" }, "ver": "status|concluído|Nenhum|listitem" },
+    { "porque": "Filtrar os concluídos", "ferramenta": "browser_click", "argumentos": { "target": "@radio Concluídos" }, "ver": "radio|listitem|heading|Concluído em|Nenhum" },
+    { "porque": "Abrir com um rascunho no endereço", "ferramenta": "browser_navigate", "argumentos": { "url": "http://127.0.0.1:4233/?volta#rascunho=1&titulo=Vazamento&local=Casa+de+bombas&descricao=Prazo+28%2F12" }, "ver": "textbox|rascunho|Nenhum|status" }
+  ]
+}

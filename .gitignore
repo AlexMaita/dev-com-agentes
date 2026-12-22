@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.next/
+dist/
+.dados/
+relatorio-playwright/
+resultados-playwright/
+.playwright-mcp/
+*.tsbuildinfo
+*.log
+next-env.d.ts

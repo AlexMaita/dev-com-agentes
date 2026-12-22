@@ -1,0 +1,54 @@
+Etapa do fluxo em três rodadas de npm run descoberta, em 22/12/2026, com qwen3:4b-instruct.
+As três estão aqui inteiras. A que ficou gravada é a terceira.
+
+# Rodada 1: prompt na versão 1
+2-fluxo.md (v1): precisa de uma pessoa na tentativa 3
+  tentativa 1: A decisão "escolher_horario" precisa de 2 saídas com "quando" preenchido.
+  tentativa 1: A decisão "verificar_horario_ocupado" precisa de 2 saídas com "quando" preenchido.
+  tentativa 1: A decisão "verificar_grupo_mensagens_ativo" precisa de 2 saídas com "quando" preenchido.
+  tentativa 1: A decisão "verificar_prestador_no_local" precisa de 2 saídas com "quando" preenchido.
+  tentativa 2: A decisão "escolher_horario" precisa de 2 saídas com "quando" preenchido.
+  tentativa 2: A decisão "verificar_horario_ocupado" precisa de 2 saídas com "quando" preenchido.
+  tentativa 2: A decisão "verificar_grupo_mensagens_ativo" precisa de 2 saídas com "quando" preenchido.
+  tentativa 2: A decisão "verificar_prestador_no_local" precisa de 2 saídas com "quando" preenchido.
+  tentativa 3: A decisão "escolher_horario" precisa de 2 saídas com "quando" preenchido.
+  tentativa 3: A decisão "verificar_horario_ocupado" precisa de 2 saídas com "quando" preenchido.
+  tentativa 3: A decisão "verificar_grupo_mensagens_ativo" precisa de 2 saídas com "quando" preenchido.
+  tentativa 3: A decisão "verificar_prestador_no_local" precisa de 2 saídas com "quando" preenchido.
+
+# Rodada 2: versão 2, com cada tipo de passo explicado e um exemplo
+2-fluxo.md (v2): precisa de uma pessoa na tentativa 3
+  tentativa 1: O fluxo precisa de 2 passos do tipo falha e tem 1.
+  tentativa 1: A decisão "horario_fora_comercial" tem 1 saída. Acrescente outra ligação saindo dela ou mude o tipo para "acao".
+  tentativa 1: A decisão "horario_occupado" tem 1 saída. Acrescente outra ligação saindo dela ou mude o tipo para "acao".
+  tentativa 1: Quem chega em "inicio" fica preso, porque não há saída.
+  tentativa 1: Nenhum caminho leva do início até "escolher_horario".
+  tentativa 1: Nenhum caminho leva do início até "horario_fora_comercial".
+  tentativa 1: Nenhum caminho leva do início até "horario_occupado".
+  tentativa 1: Nenhum caminho leva do início até "confirmar_horario".
+  tentativa 1: Nenhum caminho leva do início até "avisar_moradores".
+  tentativa 1: Nenhum caminho leva do início até "não_tem_internet".
+  tentativa 1: Nenhum caminho leva do início até "fim".
+  tentativa 2: Nenhum caminho leva do início até "confirmar_horario".
+  tentativa 2: Nenhum caminho leva do início até "avisar_moradores".
+  tentativa 2: Nenhum caminho leva do início até "não_tem_internet".
+  tentativa 2: Nenhum caminho leva do início até "fim".
+  tentativa 3: Nenhum caminho leva do início até "confirmar_horario".
+  tentativa 3: Nenhum caminho leva do início até "avisar_moradores".
+  tentativa 3: Nenhum caminho leva do início até "não_tem_internet".
+  tentativa 3: Nenhum caminho leva do início até "fim".
+
+# Rodada 3: mesma versão 2, e a conferência aponta só onde o caminho se quebra
+2-fluxo.md (v2): aprovado na tentativa 3
+  tentativa 1: O fluxo precisa de 2 passos do tipo falha e tem 1.
+  tentativa 1: A decisão "horario_fora_comercial" tem 1 saída. Acrescente outra ligação saindo dela ou mude o tipo para "acao".
+  tentativa 1: A decisão "horario_occupado" tem 1 saída. Acrescente outra ligação saindo dela ou mude o tipo para "acao".
+  tentativa 1: Quem chega em "inicio" fica preso, porque não há saída.
+  tentativa 1: Nenhum caminho leva do início até "escolher_horario".
+  tentativa 1: Nenhum caminho leva do início até "horario_fora_comercial".
+  tentativa 1: Nenhum caminho leva do início até "horario_occupado".
+  tentativa 1: Nenhum caminho leva do início até "confirmar_horario".
+  tentativa 1: Nenhum caminho leva do início até "avisar_moradores".
+  tentativa 1: Nenhum caminho leva do início até "não_tem_internet".
+  tentativa 1: Nenhum caminho leva do início até "fim".
+  tentativa 2: Nenhuma ligação chega em "confirmar_horario". Acrescente uma, saindo do passo que vem antes dele.

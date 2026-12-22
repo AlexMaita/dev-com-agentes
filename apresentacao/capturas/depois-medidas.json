@@ -1,0 +1,68 @@
+[
+  {
+    "tema": "claro",
+    "tamanho": "celular, 375 px",
+    "rolagemLateral": false,
+    "tituloNaPrimeiraTela": true,
+    "ligacaoNaPrimeiraTela": true,
+    "alvosPequenos": 0,
+    "contrasteBaixo": [],
+    "pedidosExternos": 0,
+    "errosNoConsole": 0
+  },
+  {
+    "tema": "claro",
+    "tamanho": "tablet, 768 px",
+    "rolagemLateral": false,
+    "tituloNaPrimeiraTela": true,
+    "ligacaoNaPrimeiraTela": true,
+    "alvosPequenos": 0,
+    "contrasteBaixo": [],
+    "pedidosExternos": 0,
+    "errosNoConsole": 0
+  },
+  {
+    "tema": "claro",
+    "tamanho": "computador, 1280 px",
+    "rolagemLateral": false,
+    "tituloNaPrimeiraTela": true,
+    "ligacaoNaPrimeiraTela": true,
+    "alvosPequenos": 0,
+    "contrasteBaixo": [],
+    "pedidosExternos": 0,
+    "errosNoConsole": 0
+  },
+  {
+    "tema": "escuro",
+    "tamanho": "celular, 375 px",
+    "rolagemLateral": false,
+    "tituloNaPrimeiraTela": true,
+    "ligacaoNaPrimeiraTela": true,
+    "alvosPequenos": 0,
+    "contrasteBaixo": [],
+    "pedidosExternos": 0,
+    "errosNoConsole": 0
+  },
+  {
+    "tema": "escuro",
+    "tamanho": "tablet, 768 px",
+    "rolagemLateral": false,
+    "tituloNaPrimeiraTela": true,
+    "ligacaoNaPrimeiraTela": true,
+    "alvosPequenos": 0,
+    "contrasteBaixo": [],
+    "pedidosExternos": 0,
+    "errosNoConsole": 0
+  },
+  {
+    "tema": "escuro",
+    "tamanho": "computador, 1280 px",
+    "rolagemLateral": false,
+    "tituloNaPrimeiraTela": true,
+    "ligacaoNaPrimeiraTela": true,
+    "alvosPequenos": 0,
+    "contrasteBaixo": [],
+    "pedidosExternos": 0,
+    "errosNoConsole": 0
+  }
+]

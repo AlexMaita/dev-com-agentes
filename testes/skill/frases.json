@@ -1,0 +1,14 @@
+[
+  { "dispara": true, "texto": "Morador escreveu: tem água pingando em cima da tomada da lavanderia. O que eu faço?" },
+  { "dispara": true, "texto": "Tenho 9 pedidos abertos no Zelo, qual atendo primeiro?" },
+  { "dispara": true, "texto": "O portão da garagem não fecha desde ontem, isso é grave?" },
+  { "dispara": true, "texto": "Recebi: o elevador parou com gente dentro" },
+  { "dispara": true, "texto": "Coloca a fila de manutenção em ordem de urgência" },
+  { "dispara": true, "texto": "Estão reclamando de cheiro estranho no corredor" },
+  { "dispara": false, "texto": "Corrige o teste que falhou na lista de pedidos" },
+  { "dispara": false, "texto": "Escreve a especificação para o morador anexar foto ao pedido" },
+  { "dispara": false, "texto": "Reserva o salão de festas para sábado" },
+  { "dispara": false, "texto": "Faz o resumo do contrato com a empresa de elevadores" },
+  { "dispara": false, "texto": "Muda a cor do botão Concluir" },
+  { "dispara": false, "texto": "Escreve o aviso da próxima assembleia" }
+]

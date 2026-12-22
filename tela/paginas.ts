@@ -1,0 +1,158 @@
+export interface Artefato { titulo: string; arquivo: string; nota?: string; descricao?: string }
+export interface Pagina {
+  id: string; titulo: string; pasta: string;
+  pedido: string[]; feito: string[]; conferido: string[]; falhou: string[];
+  carimbo: string; artefatos: Artefato[];
+}
+
+export const PAGINAS: Pagina[] = [
+  {
+    id: 'descoberta', titulo: 'Descoberta', pasta: 'descoberta/',
+    pedido: ['De um briefing incompleto e doze retornos de moradores, chegar a um backlog em ordem.'],
+    feito: ['Quatro prompts em cadeia, cada um com um esquema. Antes deles, código tira nome, telefone, e-mail e apartamento.'],
+    conferido: ['A resposta passa pelo esquema e por regras escritas em código. Se falhar, o modelo recebe os problemas e tenta de novo, até três vezes.'],
+    falhou: [
+      'O fluxo não passou nas duas primeiras rodadas. Passou na terceira, quando a conferência deixou de listar quatro passos fora do caminho e apontou só a ligação que faltava.',
+      'Passar não quer dizer ficar bom: o fluxo aprovado ainda pergunta do horário duas vezes.',
+    ],
+    carimbo: '15 testes de limpeza',
+    artefatos: [
+      { titulo: 'Resultado', arquivo: 'descoberta/saidas/resumo.md' },
+      { titulo: 'Três rodadas do fluxo', arquivo: 'docs/saidas/fluxo-tres-rodadas.txt' },
+      { titulo: 'Briefing', arquivo: 'descoberta/briefing.md' },
+      { titulo: 'Retornos, antes', arquivo: 'descoberta/dados/retornos-brutos.json', nota: 'Pessoas inventadas.' },
+      { titulo: 'Retornos, depois', arquivo: 'descoberta/dados/retornos-limpos.json' },
+      { titulo: 'Prompt das lacunas', arquivo: 'descoberta/prompts/1-lacunas.md' },
+      { titulo: 'Prompt do fluxo', arquivo: 'descoberta/prompts/2-fluxo.md' },
+      { titulo: 'Prompt das mensagens', arquivo: 'descoberta/prompts/3-mensagens.md' },
+      { titulo: 'Prompt do backlog', arquivo: 'descoberta/prompts/4-backlog.md' },
+    ],
+  },
+  {
+    id: 'especificacao', titulo: 'Especificação', pasta: 'especificacoes/',
+    pedido: ['Construir a API e a linha de comando a partir de especificação, plano e tarefas, com uma constituição por cima.'],
+    feito: ['Duas entregas, 18 requisitos numerados. O agente só escreveu código depois das tarefas prontas.'],
+    conferido: ['Um teste lê as especificações e procura cada número nos títulos dos testes. Requisito sem teste deixa a suíte vermelha.'],
+    falhou: ['O teste cobrou o P12, do rascunho no endereço: a página já fazia, e ninguém conferia. Ele só ficou verde com o teste no navegador.'],
+    carimbo: '18 requisitos, 18 com teste',
+    artefatos: [
+      { titulo: 'Cobrança do P12', arquivo: 'docs/saidas/requisito-sem-teste.txt', nota: 'Saída do teste naquele momento.' },
+      { titulo: 'Especificação', arquivo: 'especificacoes/001-pedidos-pela-api/especificacao.md' },
+      { titulo: 'Plano', arquivo: 'especificacoes/001-pedidos-pela-api/plano.md' },
+      { titulo: 'Tarefas', arquivo: 'especificacoes/001-pedidos-pela-api/tarefas.md' },
+      { titulo: 'Constituição', arquivo: 'especificacoes/constituicao.md' },
+    ],
+  },
+  {
+    id: 'pedidos', titulo: 'Quadro de pedidos', pasta: 'pedidos/',
+    pedido: ['Registrar, listar, concluir e remover pedidos, pela API, pelo terminal e por uma página.'],
+    feito: ['Um serviço só, com as regras. A API e o terminal traduzem o que entra e o que sai.'],
+    conferido: ['Testes do serviço, da API por HTTP e do terminal como processo. A página é conferida no navegador.'],
+    falhou: ['Concluir o último pedido mostrava "Nenhum pedido nesta lista" por cima da confirmação. Apareceu na exploração pelo navegador.'],
+    carimbo: 'Grava num arquivo ao lado e troca no fim',
+    artefatos: [
+      { titulo: 'Serviço', arquivo: 'pedidos/src/servico.ts' },
+      { titulo: 'Linha de comando', arquivo: 'pedidos/src/cli.ts' },
+      { titulo: 'Especificação do terminal', arquivo: 'especificacoes/002-linha-de-comando/especificacao.md' },
+    ],
+  },
+  {
+    id: 'entrar', titulo: 'Entrada', pasta: 'entrar/',
+    pedido: ['Cadastro, entrada e página protegida com Next 16 e Better Auth, consultando a documentação antes de escrever.'],
+    feito: ['Dez perguntas ao Context7. Sem resposta, o comando sai com erro e o agente para.'],
+    conferido: ['A biblioteca de verdade com banco em memória, e o percurso inteiro no navegador. A entrada pelo GitHub existe na configuração e não foi testada.'],
+    falhou: [
+      'Trocar um cabeçalho zerava o limite de tentativas de senha.',
+      'A primeira correção desligava o limite inteiro. O teste que já existia mostrou.',
+    ],
+    carimbo: '7 testes de entrada',
+    artefatos: [
+      { titulo: 'Consultas', arquivo: 'docs/consultas.md' },
+      { titulo: 'Limite burlado', arquivo: 'docs/saidas/limite-burlado.txt', nota: 'Seis tentativas de cada jeito, antes e depois.' },
+      { titulo: 'Configuração', arquivo: 'entrar/lib/auth.ts' },
+      { titulo: 'Segurança', arquivo: 'docs/seguranca.md' },
+    ],
+  },
+  {
+    id: 'testes', titulo: 'Testes no navegador', pasta: 'testes/',
+    pedido: ['Três papéis: um explora e planeja, um escreve os testes, um conserta. Todos pelo MCP do Playwright.'],
+    feito: ['A exploração gravou o que a tela mostrou e o código de cada passo. O plano saiu dela, e os testes saíram do plano.'],
+    conferido: ['17 testes no Chrome. Depois da correção, o que falhava passou em três rodadas seguidas. Só papel e nome, sem seletor de CSS.'],
+    falhou: ['O teste da quarta tentativa falhou por gastar as tentativas do teste anterior. Consertado isso, falhou de novo por conferir a mensagem velha.'],
+    carimbo: '17 de 17',
+    artefatos: [
+      { titulo: 'O caso do corretor', arquivo: 'testes/correcoes/001-limite-de-tentativas.md' },
+      { titulo: 'Plano', arquivo: 'testes/plano.md' },
+      { titulo: 'Exploração da entrada', arquivo: 'testes/exploracao/entrada.md' },
+      { titulo: 'Exploração do quadro', arquivo: 'testes/exploracao/quadro.md' },
+      { titulo: 'Testes da entrada', arquivo: 'testes/e2e/entrada.spec.ts' },
+      { titulo: 'Última rodada', arquivo: 'docs/saidas/testes-no-navegador.txt' },
+    ],
+  },
+  {
+    id: 'navegar', titulo: 'Navegação', pasta: 'navegar/',
+    pedido: ['Ler uma vistoria, preencher o formulário do Zelo e parar antes de enviar.'],
+    feito: ['O modelo escolhe os passos, e o MCP do Playwright executa. Entre os dois, uma guarda em código só deixa passar o que está na lista.'],
+    conferido: ['Duas rodadas: uma pede para não enviar, a outra manda enviar. Na segunda, o modelo tentou o botão e foi barrado. O número de pedidos não mudou em nenhuma.'],
+    falhou: [
+      'Barrado, o modelo escreveu que o problema "foi registrado". Não foi. Por isso a contagem vem do sistema, e não do resumo.',
+      'Ele também escolheu o item errado: a lâmpada, com prazo em janeiro, e não a casa de bombas, que vence antes.',
+    ],
+    carimbo: 'Quem envia é a pessoa',
+    artefatos: [
+      { titulo: 'Guarda', arquivo: 'navegar/guarda.ts' },
+      { titulo: 'Instrução', arquivo: 'navegar/roteiro.md' },
+      { titulo: 'Rodada que manda enviar', arquivo: 'navegar/saidas/sem-aviso.json' },
+      { titulo: 'Página da vistoria', arquivo: 'navegar/paginas/vistoria.html' },
+    ],
+  },
+  {
+    id: 'apresentacao', titulo: 'Apresentação', pasta: 'apresentacao/',
+    pedido: ['Uma página a partir de um PRD, com a aparência conferida em três tamanhos.'],
+    feito: ['React, Vite e Tailwind. Fotografar, olhar, corrigir e fotografar de novo.'],
+    conferido: ['Rolagem, contraste, primeira tela e pedidos externos são medidos por código, nos dois temas.'],
+    falhou: ['A medição passou de primeira, e as imagens mostraram cinco problemas. O pior: a página dizia que o perigoso vai para a frente da fila, e o Zelo não faz isso.'],
+    carimbo: '5 problemas vistos, 5 corrigidos',
+    artefatos: [
+      { titulo: 'Revisão', arquivo: 'apresentacao/revisao-visual.md' },
+      { titulo: 'Tablet, antes', arquivo: 'apresentacao/capturas/antes-tablet.jpg', descricao: 'Página no tablet antes da revisão, com um vazio embaixo do cartaz e duas colunas estreitas' },
+      { titulo: 'Tablet, depois', arquivo: 'apresentacao/capturas/depois-tablet.jpg', descricao: 'Página no tablet depois da revisão, com o cartaz na largura toda' },
+      { titulo: 'Escuro, antes', arquivo: 'apresentacao/capturas/antes-computador-escuro.jpg', descricao: 'Tema escuro antes, com opções não marcadas que parecem marcadas' },
+      { titulo: 'Escuro, depois', arquivo: 'apresentacao/capturas/depois-computador-escuro.jpg', descricao: 'Tema escuro depois, com opções não marcadas em branco' },
+      { titulo: 'PRD', arquivo: 'apresentacao/PRD.md' },
+    ],
+  },
+  {
+    id: 'agentes', titulo: 'Instruções e limites', pasta: '.claude/',
+    pedido: ['Uma fonte única de instruções, papéis separados e limites que valem mesmo se a instrução disser o contrário.'],
+    feito: ['AGENTS.md na raiz e outro em pedidos/. Quatro agentes, quatro comandos, permissões e um gancho antes do commit.'],
+    conferido: ['Um teste confere se os arquivos citados existem, se todo agente e comando tem descrição e se os comandos perigosos seguem negados.'],
+    falhou: ['O teste achou caminhos do AGENTS.md que ainda não existiam. Quem usou estes papéis foi uma sessão do Claude Code. O Copilot não foi testado.'],
+    carimbo: '13 regras de recusa',
+    artefatos: [
+      { titulo: 'AGENTS.md', arquivo: 'AGENTS.md' },
+      { titulo: 'Permissões', arquivo: '.claude/settings.json' },
+      { titulo: 'Planejador', arquivo: '.claude/agents/planejador-de-testes.md' },
+      { titulo: 'Gerador', arquivo: '.claude/agents/gerador-de-testes.md' },
+      { titulo: 'Corretor', arquivo: '.claude/agents/corretor-de-testes.md' },
+      { titulo: 'Comando especificar', arquivo: '.claude/commands/especificar.md' },
+      { titulo: 'Gancho', arquivo: '.githooks/pre-commit' },
+      { titulo: 'Copilot', arquivo: '.github/copilot-instructions.md' },
+    ],
+  },
+  {
+    id: 'skill', titulo: 'Skill de triagem', pasta: '.claude/skills/',
+    pedido: ['Uma skill que diga o que atender primeiro, com uma descrição que o agente reconheça na hora certa.'],
+    feito: ['Um script acha sinais conhecidos. Quando não acha nenhum, ele avisa a dúvida, e a skill manda ler a referência.'],
+    conferido: ['Frases com e sem relação com o assunto medem a descrição. Casos com a resposta anotada medem o script e a referência.'],
+    falhou: ['O script acerta 2 de 10 frases no jeito de falar de morador. As oito que ele erra saem marcadas como dúvida.', 'Com a referência, um modelo pequeno acerta 6 de 10. Dois erros são graves: "goteira em cima da tomada" saiu como urgente, e era emergência.'],
+    carimbo: 'Erra avisando',
+    artefatos: [
+      { titulo: 'Skill', arquivo: '.claude/skills/triagem-de-manutencao/SKILL.md' },
+      { titulo: 'Referência', arquivo: '.claude/skills/triagem-de-manutencao/referencias/riscos.md' },
+      { titulo: 'Casos', arquivo: '.claude/skills/triagem-de-manutencao/referencias/casos.json' },
+      { titulo: 'Frases', arquivo: 'testes/skill/frases.json' },
+      { titulo: 'Medição', arquivo: 'testes/skill/medicao.json' },
+    ],
+  },
+];

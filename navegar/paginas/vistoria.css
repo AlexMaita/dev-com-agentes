@@ -1,0 +1,4 @@
+:root { color-scheme: light dark; font: 16px/1.5 Arial, Helvetica, sans-serif; background: light-dark(#fff, #14181a); color: light-dark(#15191b, #e8ecee); }
+main { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid light-dark(#8b969b, #5b666b); padding: .5rem .6rem; text-align: left; }

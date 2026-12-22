@@ -1,0 +1,39 @@
+{
+  "name": "dev-com-agentes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Um produto pequeno construído por um agente de código, com especificação, limites, testes e verificação à vista",
+  "license": "MIT",
+  "author": "Alex Maita",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "entrar",
+    "apresentacao"
+  ],
+  "scripts": {
+    "tela": "node tela/ligar.ts",
+    "zelo": "node pedidos/src/cli.ts",
+    "test": "node --test --test-concurrency=2 \"testes/unidade/*.test.ts\"",
+    "test:e2e": "playwright test --config testes/playwright.config.ts",
+    "tipos": "tsc --noEmit && npm run tipos -w entrar && npm run tipos -w apresentacao",
+    "montar": "npm run build -w apresentacao && npm run build -w entrar",
+    "descoberta": "node --env-file-if-exists=.env descoberta/rodar.ts",
+    "navegar": "node --env-file-if-exists=.env navegar/rodar.ts",
+    "medir-skill": "node --env-file-if-exists=.env testes/skill/medir.ts",
+    "conferir-visual": "node apresentacao/conferir.ts",
+    "explorar": "node testes/explorar.ts",
+    "consultar": "node comum/consultar.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}

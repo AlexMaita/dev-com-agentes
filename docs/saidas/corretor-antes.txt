@@ -1,0 +1,69 @@
+# Falha 1, primeira rodada
+
+Running 14 tests using 1 worker
+
+  ok  1 testes\e2e\apresentacao.spec.ts:5:1 › A1: no celular, o título e a ligação para o quadro cabem na primeira tela (1.8s)
+  ok  2 testes\e2e\apresentacao.spec.ts:15:1 › A3: trocar o perigo pelo teclado muda a providência e o telefone (736ms)
+  ok  3 testes\e2e\apresentacao.spec.ts:27:3 › em 375 pixels, a página não rola para o lado nem chama outro endereço (530ms)
+  ok  4 testes\e2e\apresentacao.spec.ts:27:3 › em 768 pixels, a página não rola para o lado nem chama outro endereço (558ms)
+  ok  5 testes\e2e\apresentacao.spec.ts:27:3 › em 1280 pixels, a página não rola para o lado nem chama outro endereço (526ms)
+  ok  6 testes\e2e\entrada.spec.ts:23:1 › sem sessão, a página protegida leva para Entrar (606ms)
+  ok  7 testes\e2e\entrada.spec.ts:28:1 › quem faz o cadastro já entra e vê o próprio crachá (1.6s)
+  ok  8 testes\e2e\entrada.spec.ts:35:1 › depois de sair, nem o endereço nem o botão Voltar mostram o crachá (1.5s)
+  ok  9 testes\e2e\entrada.spec.ts:45:1 › senha errada e e-mail sem cadastro recebem a mesma mensagem (1.4s)
+  x  10 testes\e2e\entrada.spec.ts:56:1 › depois de três tentativas seguidas, a quarta pede para esperar (6.1s)
+  ok 11 testes\e2e\quadro.spec.ts:14:1 › P1, P11: o pedido registrado aparece na lista e os campos ficam vazios (755ms)
+  ok 12 testes\e2e\quadro.spec.ts:22:1 › P2, P11: sem título e local, o erro aparece ao lado de cada campo e nada é registrado (685ms)
+  ok 13 testes\e2e\quadro.spec.ts:32:1 › P5, P11: concluir tira o pedido dos abertos e guarda a data, sem recarregar (785ms)
+  ok 14 testes\e2e\quadro.spec.ts:47:1 › P12: o rascunho do endereço preenche os campos e só é registrado depois do clique (506ms)
+
+  1) testes\e2e\entrada.spec.ts:56:1 › depois de três tentativas seguidas, a quarta pede para esperar 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('E-mail e senha não combinam.')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('E-mail e senha não combinam.') with timeout 5000ms
+      - waiting for getByText('E-mail e senha não combinam.')
+
+      59 |   for (let i = 0; i < 3; i++) {
+      60 |     await entrar(page, email, 'senha-errada-99');
+    > 61 |     await expect(page.getByText('E-mail e senha não combinam.')).toBeVisible();
+         |                                                                  ^
+      62 |   }
+      63 |   await entrar(page, email, 'senha-errada-99');
+      64 |   await expect(page.getByText('Muitas tentativas')).toBeVisible();
+        at testes\e2e\entrada.spec.ts:61:66
+
+  1 failed
+    testes\e2e\entrada.spec.ts:56:1 › depois de três tentativas seguidas, a quarta pede para esperar 
+  13 passed (28.1s)
+# Falha 2, depois de separar as tentativas
+  1) testes\e2e\entrada.spec.ts:66:1 › depois de três tentativas seguidas, a quarta pede para esperar 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Muitas tentativas')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Muitas tentativas') with timeout 5000ms
+      - waiting for getByText('Muitas tentativas')
+
+      72 |   }
+      73 |   await entrar(page, email, 'senha-errada-99');
+    > 74 |   await expect(page.getByText('Muitas tentativas')).toBeVisible();
+         |                                                     ^
+      75 | });
+      76 |
+        at testes\e2e\entrada.spec.ts:74:53
+
+  1 failed
+    testes\e2e\entrada.spec.ts:66:1 › depois de três tentativas seguidas, a quarta pede para esperar 
+  13 passed (32.6s)

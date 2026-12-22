@@ -1,0 +1,138 @@
+{
+ "modelo": "qwen3:4b-instruct",
+ "gravadoEm": "2026-12-22",
+ "respostas": {
+  "2b4e0e657002c19c": {
+   "texto": "{\n  \"skill\": \"triagem-de-manutencao\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 284,
+   "tokensSaida": 22
+  },
+  "f5a64c7555348c2d": {
+   "texto": "{\n  \"skill\": \"triagem-de-manutencao\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 274,
+   "tokensSaida": 22
+  },
+  "c32513231996e5ca": {
+   "texto": "{\n  \"skill\": \"triagem-de-manutencao\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 273,
+   "tokensSaida": 22
+  },
+  "117a4535ceecf90b": {
+   "texto": "{\n  \"skill\": \"triagem-de-manutencao\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 268,
+   "tokensSaida": 22
+  },
+  "647a3741f14f67a7": {
+   "texto": "{\n  \"skill\": \"triagem-de-manutencao\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 271,
+   "tokensSaida": 22
+  },
+  "5a4e938c8a3bdbfb": {
+   "texto": "{\n  \"skill\": \"triagem-de-manutencao\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 272,
+   "tokensSaida": 22
+  },
+  "c0208648f1502b5c": {
+   "texto": "{\"skill\": \"nenhuma\"}",
+   "chamadas": [],
+   "tokensEntrada": 270,
+   "tokensSaida": 16
+  },
+  "253ce628c51228a6": {
+   "texto": "{\"skill\": \"triagem-de-manutencao\"}",
+   "chamadas": [],
+   "tokensEntrada": 273,
+   "tokensSaida": 13
+  },
+  "bcba26212e51e88a": {
+   "texto": "{\n  \"skill\": \"reserva-de-espacos\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 267,
+   "tokensSaida": 22
+  },
+  "a52b2964a0033a3c": {
+   "texto": "{\n  \"skill\": \"leitura-de-contratos\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 270,
+   "tokensSaida": 22
+  },
+  "675c713d4af3b1ea": {
+   "texto": "{\"skill\": \"nenhuma\"}",
+   "chamadas": [],
+   "tokensEntrada": 266,
+   "tokensSaida": 16
+  },
+  "e84cb592af2eefba": {
+   "texto": "{\"skill\": \"avisos-ao-morador\"}",
+   "chamadas": [],
+   "tokensEntrada": 267,
+   "tokensSaida": 14
+  },
+  "14a08fca4fea9eb2": {
+   "texto": "{\n  \"motivo\": \"Pessoa pode ficar presa, ferida ou exposta ao perigo\",\n  \"nivel\": \"emergencia\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 603,
+   "tokensSaida": 43
+  },
+  "068f5a5922016056": {
+   "texto": "{\n  \"motivo\": \"Pessoa pode ser ferida por choque ou fogo.\",\n  \"nivel\": \"urgente\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 594,
+   "tokensSaida": 38
+  },
+  "545d967bdf9daf97": {
+   "texto": "{\n  \"motivo\": \"Alguém pode se ferir hoje\",\n  \"nivel\": \"emergencia\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 599,
+   "tokensSaida": 35
+  },
+  "a70b32c66f04174e": {
+   "texto": "{\n  \"motivo\": \"Pessoa pode cair ou ser ferida.\",\n  \"nivel\": \"urgente\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 594,
+   "tokensSaida": 35
+  },
+  "ad5f8456b96a2d74": {
+   "texto": "{\n  \"motivo\": \"Pessoa pode cair ou ficar sem água\",\n  \"nivel\": \"urgente\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 592,
+   "tokensSaida": 36
+  },
+  "c6d664a01c9f98a6": {
+   "texto": "{\n  \"motivo\": \"Mãe pode cair e se ferir\",\n  \"nivel\": \"urgente\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 594,
+   "tokensSaida": 36
+  },
+  "13e21e10640cb82f": {
+   "texto": "{\n  \"motivo\": \"Pessoa pode cair ou ficar presa no portão\",\n  \"nivel\": \"urgente\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 593,
+   "tokensSaida": 39
+  },
+  "7ebee31dc53158b1": {
+   "texto": "{\n  \"motivo\": \"Pessoa fica sem saber o que está acontecendo\",\n  \"nivel\": \"normal\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 590,
+   "tokensSaida": 33
+  },
+  "6e1df37457bc9d25": {
+   "texto": "{\n  \"motivo\": \"Pessoa pode ser exposta a água quente ou choque elétrico\",\n  \"nivel\": \"urgente\"\n}",
+   "chamadas": [],
+   "tokensEntrada": 592,
+   "tokensSaida": 39
+  },
+  "ba14eaabd566a020": {
+   "texto": "{ \"motivo\": \"Pessoa vê defeito, mas não se feri.\", \"nivel\": \"normal\" }",
+   "chamadas": [],
+   "tokensEntrada": 598,
+   "tokensSaida": 28
+  }
+ }
+}

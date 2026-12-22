@@ -1,0 +1,510 @@
+{
+  "modelo": "qwen3:4b-instruct",
+  "gravadoEm": "2026-12-22",
+  "lacunas": {
+    "prompt": "1-lacunas.md",
+    "versao": 1,
+    "aprovado": true,
+    "tentativas": [
+      {
+        "problemas": []
+      }
+    ],
+    "saida": {
+      "lacunas": [
+        {
+          "pergunta": "Como o morador vai saber se o horário foi realmente confirmado para o prestador?",
+          "porque": "Se não houver confirmação visual, o prestador pode achar que foi cancelado ou que não foi marcado, gerando desconfiança e perda de tempo no local do serviço. O produto precisa mostrar que a marcação foi feita e aceita pelo sistema, não apenas pelo grupo de mensagens. O que muda é a confiabilidade do sistema e a transparência do processo para o prestador e o morador.",
+          "quemResponde": "morador",
+          "impacto": "alto"
+        },
+        {
+          "pergunta": "Como o sistema vai saber se o morador está em casa no horário escolhido?",
+          "porque": "Se o sistema não tem forma de saber se o morador está presente, o prestador pode chegar e não encontrar ninguém. O produto precisa ter um mecanismo de verificação de presença, como um aviso de confirmação com o morador em casa, ou um sistema de notificação que só é enviada se o morador estiver ativo. O que muda é a segurança do serviço e a previsibilidade do atendimento.",
+          "quemResponde": "sindico",
+          "impacto": "alto"
+        },
+        {
+          "pergunta": "Como o sistema vai lidar com moradores que não têm celular ou não usam apps?",
+          "porque": "Se o sistema depende de celular e app, ele não atende a todos os moradores. O que muda é a acessibilidade do produto. Precisa haver uma forma de marcar o horário sem app, como um formulário físico ou um número de telefone para marcar. O que muda é a inclusão e a usabilidade do produto.",
+          "quemResponde": "morador",
+          "impacto": "alto"
+        },
+        {
+          "pergunta": "Como o sistema vai saber se o prestador já está no local ou se foi reagendado?",
+          "porque": "Se o sistema não tem forma de verificar o status do prestador, ele pode enviar o horário errado. O que muda é a precisão do serviço. O produto precisa ter um campo de status do prestador (ex: 'no local', 'em trânsito', 'cancelado') para evitar conflitos. O que muda é a eficiência e a previsibilidade do atendimento.",
+          "quemResponde": "sindico",
+          "impacto": "alto"
+        },
+        {
+          "pergunta": "Como o sistema vai lidar com horários que já estão ocupados?",
+          "porque": "Se não houver verificação de ocupação, o morador pode escolher um horário que já foi marcado. O que muda é a segurança do horário. O produto precisa ter um sistema de bloqueio de horários, para evitar que dois moradores escolham o mesmo horário. O que muda é a prevenção de conflitos e a organização do serviço.",
+          "quemResponde": "sindico",
+          "impacto": "alto"
+        },
+        {
+          "pergunta": "Como o sistema vai notificar os outros moradores se o morador não estiver em casa?",
+          "porque": "Se o sistema não notificar os outros, o grupo de mensagens fica confuso. O que muda é a comunicação coletiva. O produto precisa ter um mecanismo de notificação automática para todos os moradores quando o horário é escolhido e o morador não está em casa. O que muda é a clareza e a prevenção de confusão no grupo.",
+          "quemResponde": "sindico",
+          "impacto": "alto"
+        },
+        {
+          "pergunta": "Como o sistema vai lidar com o caso de o morador escolher um horário fora do horário comercial?",
+          "porque": "Se o sistema não rejeita horários fora do horário comercial, o prestador pode chegar em horário errado. O que muda é a validação do horário. O produto precisa ter um limite de horário comercial definido e uma mensagem de erro se o horário estiver fora. O que muda é a eficiência e a segurança do serviço.",
+          "quemResponde": "sindico",
+          "impacto": "alto"
+        },
+        {
+          "pergunta": "Como o sistema vai saber se o grupo de mensagens está bloqueado para notificações?",
+          "porque": "Se o grupo está bloqueado, o sistema não pode enviar mensagens. O que muda é a resiliência do sistema. O produto precisa ter um mecanismo de verificação do grupo e uma opção de contato direto com o administrador. O que muda é a capacidade de lidar com falhas e manter a comunicação.",
+          "quemResponde": "sindico",
+          "impacto": "alto"
+        }
+      ],
+      "casos": [
+        {
+          "situacao": "Morador escolhe horário e confirma com sucesso. Prestador chega e encontra o morador em casa.",
+          "estado": "sucesso",
+          "tela": "Mostra confirmação com horário e nome do prestador. Morador vê que o encanador está no horário escolhido."
+        },
+        {
+          "situacao": "Morador escolhe horário, mas não tem internet ou não consegue acessar a tela.",
+          "estado": "erro",
+          "tela": "Mostra erro com mensagem: 'Não foi possível confirmar o horário. Tente novamente.'"
+        },
+        {
+          "situacao": "Morador escolhe horário, mas não tem celular ou não atende a notificação.",
+          "estado": "vazio",
+          "tela": "Mostra mensagem: 'Nenhum morador atendeu. Aviso enviado para todos os moradores.'"
+        },
+        {
+          "situacao": "Morador escolhe horário, mas o prestador já está no local e não pode ser reagendado.",
+          "estado": "carregando",
+          "tela": "Mostra mensagem: 'Horário já ocupado. O prestador está no local. Aviso enviado para o grupo.'"
+        },
+        {
+          "situacao": "Morador escolhe horário, mas o grupo de mensagens está bloqueado por regras de grupo.",
+          "estado": "sucesso",
+          "tela": "Mostra mensagem: 'Não foi possível enviar aviso. Grupo bloqueado. Contate o administrador.'"
+        },
+        {
+          "situacao": "Morador escolhe horário, mas o horário está fora do horário comercial.",
+          "estado": "erro",
+          "tela": "Mostra mensagem: 'Horário fora do horário comercial. Escolha outro horário.'"
+        }
+      ]
+    }
+  },
+  "fluxo": {
+    "prompt": "2-fluxo.md",
+    "versao": 2,
+    "aprovado": true,
+    "tentativas": [
+      {
+        "problemas": [
+          "O fluxo precisa de 2 passos do tipo falha e tem 1.",
+          "A decisão \"horario_fora_comercial\" tem 1 saída. Acrescente outra ligação saindo dela ou mude o tipo para \"acao\".",
+          "A decisão \"horario_occupado\" tem 1 saída. Acrescente outra ligação saindo dela ou mude o tipo para \"acao\".",
+          "Quem chega em \"inicio\" fica preso, porque não há saída.",
+          "Nenhum caminho leva do início até \"escolher_horario\".",
+          "Nenhum caminho leva do início até \"horario_fora_comercial\".",
+          "Nenhum caminho leva do início até \"horario_occupado\".",
+          "Nenhum caminho leva do início até \"confirmar_horario\".",
+          "Nenhum caminho leva do início até \"avisar_moradores\".",
+          "Nenhum caminho leva do início até \"não_tem_internet\".",
+          "Nenhum caminho leva do início até \"fim\"."
+        ]
+      },
+      {
+        "problemas": [
+          "Nenhuma ligação chega em \"confirmar_horario\". Acrescente uma, saindo do passo que vem antes dele."
+        ]
+      },
+      {
+        "problemas": []
+      }
+    ],
+    "saida": {
+      "passos": [
+        {
+          "id": "inicio",
+          "tipo": "inicio",
+          "texto": "Morador começa a marcar visita técnica"
+        },
+        {
+          "id": "escolher_horario",
+          "tipo": "decisao",
+          "texto": "Morador escolhe um horário para a visita técnica?"
+        },
+        {
+          "id": "horario_fora_comercial",
+          "tipo": "decisao",
+          "texto": "Horário escolhido está fora do horário comercial?"
+        },
+        {
+          "id": "horario_occupado",
+          "tipo": "decisao",
+          "texto": "Horário escolhido já está ocupado?"
+        },
+        {
+          "id": "confirmar_horario",
+          "tipo": "acao",
+          "texto": "Sistema confirma horário com o prestador"
+        },
+        {
+          "id": "avisar_moradores",
+          "tipo": "acao",
+          "texto": "Sistema envia aviso para todos os moradores"
+        },
+        {
+          "id": "não_tem_internet",
+          "tipo": "falha",
+          "texto": "Sistema não conseguiu enviar aviso por falta de conexão?"
+        },
+        {
+          "id": "falha_sem_horario_valido",
+          "tipo": "falha",
+          "texto": "Horário escolhido não é válido para o serviço"
+        },
+        {
+          "id": "falha_horario_ocupado",
+          "tipo": "falha",
+          "texto": "Horário já está ocupado por outra visita técnica"
+        },
+        {
+          "id": "fim",
+          "tipo": "fim",
+          "texto": "Visita técnica marcada com sucesso"
+        }
+      ],
+      "ligacoes": [
+        {
+          "de": "inicio",
+          "para": "escolher_horario",
+          "quando": "inicio"
+        },
+        {
+          "de": "escolher_horario",
+          "para": "horario_fora_comercial",
+          "quando": "fora_horario_comercial"
+        },
+        {
+          "de": "escolher_horario",
+          "para": "horario_occupado",
+          "quando": "horario_ocupado"
+        },
+        {
+          "de": "horario_fora_comercial",
+          "para": "escolher_horario",
+          "quando": "tentar_novo_horario"
+        },
+        {
+          "de": "horario_fora_comercial",
+          "para": "falha_sem_horario_valido",
+          "quando": "não_pode_usar"
+        },
+        {
+          "de": "horario_occupado",
+          "para": "escolher_horario",
+          "quando": "tentar_novo_horario"
+        },
+        {
+          "de": "horario_occupado",
+          "para": "falha_horario_ocupado",
+          "quando": "não_disponivel"
+        },
+        {
+          "de": "horario_occupado",
+          "para": "confirmar_horario",
+          "quando": "horario_disponivel"
+        },
+        {
+          "de": "confirmar_horario",
+          "para": "avisar_moradores",
+          "quando": "confirmado"
+        },
+        {
+          "de": "avisar_moradores",
+          "para": "fim",
+          "quando": "todos_avistos"
+        },
+        {
+          "de": "avisar_moradores",
+          "para": "não_tem_internet",
+          "quando": "sem_conexao"
+        },
+        {
+          "de": "não_tem_internet",
+          "para": "escolher_horario",
+          "quando": "reenviar_mensagem"
+        },
+        {
+          "de": "falha_sem_horario_valido",
+          "para": "escolher_horario",
+          "quando": "tentar_novo_horario"
+        },
+        {
+          "de": "falha_horario_ocupado",
+          "para": "escolher_horario",
+          "quando": "tentar_novo_horario"
+        }
+      ]
+    }
+  },
+  "falhas": [
+    {
+      "codigo": "F1",
+      "texto": "Sistema não conseguiu enviar aviso por falta de conexão?"
+    },
+    {
+      "codigo": "F2",
+      "texto": "Horário escolhido não é válido para o serviço"
+    },
+    {
+      "codigo": "F3",
+      "texto": "Horário já está ocupado por outra visita técnica"
+    },
+    {
+      "codigo": "F4",
+      "texto": "Morador escolhe horário, mas não tem internet ou não consegue acessar a tela."
+    },
+    {
+      "codigo": "F5",
+      "texto": "Morador escolhe horário, mas o horário está fora do horário comercial."
+    }
+  ],
+  "mensagens": {
+    "prompt": "3-mensagens.md",
+    "versao": 1,
+    "aprovado": true,
+    "tentativas": [
+      {
+        "problemas": [
+          "O botao de F2 tem 22 caracteres e o limite é 20.",
+          "O botao de F5 tem 22 caracteres e o limite é 20."
+        ]
+      },
+      {
+        "problemas": []
+      }
+    ],
+    "saida": {
+      "mensagens": [
+        {
+          "codigo": "F1",
+          "titulo": "Conexão fraca",
+          "texto": "A conexão com o sistema está fraca",
+          "botao": "Tentar novamente"
+        },
+        {
+          "codigo": "F2",
+          "titulo": "Horário não aceito",
+          "texto": "Escolha um horário dentro do horário comercial",
+          "botao": "Escolher outro"
+        },
+        {
+          "codigo": "F3",
+          "titulo": "Horário ocupado",
+          "texto": "Esse horário já está reservado para outro morador",
+          "botao": "Verificar horário"
+        },
+        {
+          "codigo": "F4",
+          "titulo": "Tela indisponível",
+          "texto": "A tela não está acessível no momento",
+          "botao": "Verificar conexão"
+        },
+        {
+          "codigo": "F5",
+          "titulo": "Horário fora do horário comercial",
+          "texto": "O horário escolhido está fora do horário comercial",
+          "botao": "Escolher outro"
+        }
+      ]
+    }
+  },
+  "backlog": {
+    "prompt": "4-backlog.md",
+    "versao": 1,
+    "aprovado": true,
+    "tentativas": [
+      {
+        "problemas": [
+          "O retorno r01 não está em nenhum item.",
+          "O retorno r02 não está em nenhum item.",
+          "O retorno r03 não está em nenhum item."
+        ]
+      },
+      {
+        "problemas": [
+          "O retorno r02 não está em nenhum item."
+        ]
+      },
+      {
+        "problemas": []
+      }
+    ],
+    "saida": {
+      "itens": [
+        {
+          "titulo": "Lembrete véspera de serviço",
+          "historia": "Como morador, quero receber um lembrete na véspera do serviço, para não esquecer de marcar uma manutenção.",
+          "retornos": [
+            "r07"
+          ],
+          "impacto": 3,
+          "esforco": 2
+        },
+        {
+          "titulo": "Horários flexíveis para plantão e fins de semana",
+          "historia": "Como morador, quero que os horários de atendimento sejam flexíveis para pessoas que trabalham em plantão ou nos fins de semana, para não perder o tempo em espera.",
+          "retornos": [
+            "r08"
+          ],
+          "impacto": 4,
+          "esforco": 3
+        },
+        {
+          "titulo": "Validação de documento e confirmação prévia de visita",
+          "historia": "Como morador, quero que o técnico entre com a identificação válida e que a visita seja confirmada com antecedência, para garantir segurança e transparência.",
+          "retornos": [
+            "r05",
+            "r11"
+          ],
+          "impacto": 3,
+          "esforco": 2
+        },
+        {
+          "titulo": "Relatório pós-conserto com detalhamento do serviço",
+          "historia": "Como morador, quero que o técnico informe o que foi feito após o conserto, para saber se o serviço foi bem executado e poder comprovar em caso de problema futuro.",
+          "retornos": [
+            "r12"
+          ],
+          "impacto": 4,
+          "esforco": 4
+        },
+        {
+          "titulo": "Atribuição única de prestador por unidade e horário",
+          "historia": "Como morador, quero que os serviços sejam atribuídos de forma única a cada unidade, para evitar conflitos de horários entre vizinhos.",
+          "retornos": [
+            "r10"
+          ],
+          "impacto": 4,
+          "esforco": 4
+        },
+        {
+          "titulo": "Opção de atendimento via porteiro para moradores com dificuldade de uso de aplicativo",
+          "historia": "Como morador, quero ter a opção de falar com o porteiro para marcar serviços, especialmente se sou idoso ou não consigo usar o aplicativo, para ter acesso fácil ao atendimento.",
+          "retornos": [
+            "r04"
+          ],
+          "impacto": 3,
+          "esforco": 2
+        },
+        {
+          "titulo": "Comunicação prévia do horário de visita do técnico",
+          "historia": "Como morador, quero que o horário do técnico seja comunicado com antecedência, para não ficar surpreso com a chegada e perder o tempo de serviço.",
+          "retornos": [
+            "r01",
+            "r03"
+          ],
+          "impacto": 3,
+          "esforco": 3
+        },
+        {
+          "titulo": "Marcação de serviço com base no CPF e unidade do morador",
+          "historia": "Como morador, quero que o serviço seja marcado com base no meu CPF e unidade, para evitar que outros moradores sejam afetados por uma marcação errada.",
+          "retornos": [
+            "r02"
+          ],
+          "impacto": 4,
+          "esforco": 3
+        }
+      ]
+    },
+    "prioridade": [
+      {
+        "titulo": "Validação de documento e confirmação prévia de visita",
+        "historia": "Como morador, quero que o técnico entre com a identificação válida e que a visita seja confirmada com antecedência, para garantir segurança e transparência.",
+        "retornos": [
+          "r05",
+          "r11"
+        ],
+        "impacto": 3,
+        "esforco": 2,
+        "pontos": 3
+      },
+      {
+        "titulo": "Comunicação prévia do horário de visita do técnico",
+        "historia": "Como morador, quero que o horário do técnico seja comunicado com antecedência, para não ficar surpreso com a chegada e perder o tempo de serviço.",
+        "retornos": [
+          "r01",
+          "r03"
+        ],
+        "impacto": 3,
+        "esforco": 3,
+        "pontos": 2
+      },
+      {
+        "titulo": "Lembrete véspera de serviço",
+        "historia": "Como morador, quero receber um lembrete na véspera do serviço, para não esquecer de marcar uma manutenção.",
+        "retornos": [
+          "r07"
+        ],
+        "impacto": 3,
+        "esforco": 2,
+        "pontos": 1.5
+      },
+      {
+        "titulo": "Opção de atendimento via porteiro para moradores com dificuldade de uso de aplicativo",
+        "historia": "Como morador, quero ter a opção de falar com o porteiro para marcar serviços, especialmente se sou idoso ou não consigo usar o aplicativo, para ter acesso fácil ao atendimento.",
+        "retornos": [
+          "r04"
+        ],
+        "impacto": 3,
+        "esforco": 2,
+        "pontos": 1.5
+      },
+      {
+        "titulo": "Horários flexíveis para plantão e fins de semana",
+        "historia": "Como morador, quero que os horários de atendimento sejam flexíveis para pessoas que trabalham em plantão ou nos fins de semana, para não perder o tempo em espera.",
+        "retornos": [
+          "r08"
+        ],
+        "impacto": 4,
+        "esforco": 3,
+        "pontos": 1.3
+      },
+      {
+        "titulo": "Marcação de serviço com base no CPF e unidade do morador",
+        "historia": "Como morador, quero que o serviço seja marcado com base no meu CPF e unidade, para evitar que outros moradores sejam afetados por uma marcação errada.",
+        "retornos": [
+          "r02"
+        ],
+        "impacto": 4,
+        "esforco": 3,
+        "pontos": 1.3
+      },
+      {
+        "titulo": "Relatório pós-conserto com detalhamento do serviço",
+        "historia": "Como morador, quero que o técnico informe o que foi feito após o conserto, para saber se o serviço foi bem executado e poder comprovar em caso de problema futuro.",
+        "retornos": [
+          "r12"
+        ],
+        "impacto": 4,
+        "esforco": 4,
+        "pontos": 1
+      },
+      {
+        "titulo": "Atribuição única de prestador por unidade e horário",
+        "historia": "Como morador, quero que os serviços sejam atribuídos de forma única a cada unidade, para evitar conflitos de horários entre vizinhos.",
+        "retornos": [
+          "r10"
+        ],
+        "impacto": 4,
+        "esforco": 4,
+        "pontos": 1
+      }
+    ]
+  }
+}
