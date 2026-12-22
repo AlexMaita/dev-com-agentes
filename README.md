@@ -135,7 +135,7 @@ Dois dos quatro erros do modelo são graves: "goteira bem em cima da tomada" e "
 - **Um limite de tentativas para todos.** Quem errar a senha de propósito atrapalha os outros. O motivo e a saída estão em [`docs/seguranca.md`](docs/seguranca.md).
 - **Dois terminais ao mesmo tempo** podem perder um pedido: cada um lê o arquivo, muda e grava.
 - **Tudo local.** Sem HTTPS e sem publicação. O quadro não pede entrada.
-- **Sistemas.** Rodado no Windows 11. No Linux e no macOS, ainda não. O workflow também não rodou no GitHub.
+- **Sistemas.** Rodado inteiro no Windows 11. No Linux, em container, passaram os 72 testes sem navegador. No macOS, ainda não. O workflow também não rodou no GitHub.
 
 ## Origem
 
